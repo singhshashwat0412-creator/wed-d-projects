@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Form</title>
+</head>
+<body>
+
+    <form style="border:5px solid #000; width:400px; margin:0 auto;">
+
+        <h2 style="text-align:center;">Hotel Room Booking Form</h2>
+
+        <div style="text-align:center;">
+
+            <p>
+                <label>Full Name:</label>
+                <input type="text">
+            </p>
+
+            <p>
+                <label>Email:</label>
+                <input type="email">
+            </p>
+
+            <p>
+                <label>Phone:</label>
+                <input type="tel">
+            </p>
+
+            <p>
+                <label>Check-in Date:</label>
+                <input type="date">
+            </p>
+
+            <p>
+                <label>Check-out Date:</label>
+                <input type="date">
+            </p>
+
+            <p>
+                <label>Room Type:</label>
+                <select>
+                    <option>Single Room</option>
+                    <option>Double Room</option>
+                </select>
+            </p>
+
+            <p>
+                <label>Number of Guests:</label>
+                <input type="number" min="1">
+            </p>
+
+        </div>
+
+        <p style="text-align:center;">
+
+            Special Requests:<br>
+
+            <textarea style="width:80%; height:80px;"></textarea><br>
+
+            <button type="submit">Book Now</button>
+            <button type="reset">Reset Form</button>
+
+        </p>
+
+    </form>
+
+</body>
+</html>
