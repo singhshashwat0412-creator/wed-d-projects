@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust | Explore The World</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #f07835;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #172033;
+            margin-left: 22px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f07835;
+        }
+
+        /* HOME SECTION */
+
+        .hero {
+            min-height: 570px;
+            background:
+            linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48)),
+            url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f07835;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d95e20;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTION */
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #172033;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #667085;
+        }
+
+        /* DESTINATION CARDS */
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        /* PACKAGES */
+
+        #packages {
+            background: #eef3f7;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .package-card {
+            background: white;
+            padding: 28px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .package-card h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f07835;
+            margin: 15px 0;
+        }
+
+        .package-card p {
+            color: #667085;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .about-image {
+            width: 50%;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            color: #667085;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* BOOKING SECTION */
+
+        #booking {
+            background: #eef3f7;
+        }
+
+        .booking-form {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd3dc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .booking-form button {
+            width: 100%;
+            font-size: 16px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .contact-box {
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .contact-box h3 {
+            color: #f07835;
+            margin-bottom: 12px;
+        }
+
+        .contact-box p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #172033;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #cbd5e1;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .destination-grid,
+            .package-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .about-image {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .destination-grid,
+            .package-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .booking-form {
+                padding: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <div class="logo">✈ WANDERLUST</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <h1>Explore The World</h1>
+
+            <p>
+                Discover beautiful places and create
+                unforgettable memories with us.
+            </p>
+
+            <a href="#destinations" class="btn">
+                Explore Destinations
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- DESTINATIONS SECTION -->
+
+    <section id="destinations">
+
+        <div class="section-title">
+            <h2>Popular Destinations</h2>
+            <p>Discover some of the most beautiful places in India.</p>
+        </div>
+
+        <div class="destination-grid">
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80"
+                     alt="Goa beach">
+
+                <div class="card-content">
+                    <h3>Goa</h3>
+                    <p>
+                        Enjoy beautiful beaches, sunsets,
+                        water activities and coastal views.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80"
+                     alt="Manali mountains">
+
+                <div class="card-content">
+                    <h3>Manali</h3>
+                    <p>
+                        Experience snowy mountains, valleys
+                        and the beauty of nature.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80"
+                     alt="Kashmir">
+
+                <div class="card-content">
+                    <h3>Kashmir</h3>
+                    <p>
+                        Explore stunning landscapes, lakes
+                        and beautiful mountain scenery.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80"
+                     alt="Jaipur">
+
+                <div class="card-content">
+                    <h3>Jaipur</h3>
+                    <p>
+                        Explore royal palaces, forts and
+                        the rich culture of Rajasthan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80"
+                     alt="Varanasi">
+
+                <div class="card-content">
+                    <h3>Varanasi</h3>
+                    <p>
+                        Discover ancient temples, the Ganga
+                        ghats and cultural heritage.
+                    </p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80"
+                     alt="Mountain travel">
+
+                <div class="card-content">
+                    <h3>International Trips</h3>
+                    <p>
+                        Explore beautiful international
+                        destinations and new cultures.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PACKAGES SECTION -->
+
+    <section id="packages">
+
+        <div class="section-title">
+            <h2>Our Tour Packages</h2>
+            <p>Choose a travel package that suits your plans.</p>
+        </div>
+
+        <div class="package-grid">
+
+            <div class="package-card">
+                <h3>Basic Package</h3>
+
+                <div class="price">₹4,999</div>
+
+                <p>
+                    2 Days / 1 Night<br>
+                    Hotel Accommodation<br>
+                    Local Sightseeing<br>
+                    Travel Assistance
+                </p>
+
+                <a href="#booking" class="btn">Book Now</a>
+            </div>
+
+            <div class="package-card">
+                <h3>Standard Package</h3>
+
+                <div class="price">₹9,999</div>
+
+                <p>
+                    4 Days / 3 Nights<br>
+                    Comfortable Hotel<br>
+                    Breakfast Included<br>
+                    Guided Sightseeing
+                </p>
+
+                <a href="#booking" class="btn">Book Now</a>
+            </div>
+
+            <div class="package-card">
+                <h3>Premium Package</h3>
+
+                <div class="price">₹19,999</div>
+
+                <p>
+                    6 Days / 5 Nights<br>
+                    Premium Accommodation<br>
+                    Meals Included<br>
+                    Special Travel Experience
+                </p>
+
+                <a href="#booking" class="btn">Book Now</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US SECTION -->
+
+    <section id="about">
+
+        <div class="about-container">
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+                     alt="Beautiful mountain landscape">
+            </div>
+
+            <div class="about-text">
+
+                <h2>About Wanderlust</h2>
+
+                <p>
+                    Welcome to Wanderlust, your travel partner
+                    for discovering beautiful destinations
+                    around the world.
+                </p>
+
+                <p>
+                    Our goal is to make travelling simple,
+                    enjoyable and memorable. We provide
+                    different travel packages for individuals,
+                    families and adventure lovers.
+                </p>
+
+                <p>
+                    From peaceful beaches to beautiful
+                    mountains, we help you explore new places
+                    and create unforgettable memories.
+                </p>
+
+                <a href="#booking" class="btn">Plan Your Trip</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+
+    <section id="booking">
+
+        <div class="section-title">
+            <h2>Book Your Trip</h2>
+            <p>Fill in the details to send a booking enquiry.</p>
+        </div>
+
+        <form class="booking-form"
+              action="mailto:your-email@example.com"
+              method="post"
+              enctype="text/plain">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+
+                <input type="text"
+                       id="name"
+                       name="Name"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="Email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">Select Destination</label>
+
+                <select id="destination"
+                        name="Destination"
+                        required>
+
+                    <option value="">Choose Destination</option>
+                    <option>Goa</option>
+                    <option>Manali</option>
+                    <option>Kashmir</option>
+                    <option>Jaipur</option>
+                    <option>Varanasi</option>
+                    <option>International Trip</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Travel Date</label>
+
+                <input type="date"
+                       id="date"
+                       name="Travel Date"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="people">Number of Travellers</label>
+
+                <input type="number"
+                       id="people"
+                       name="Travellers"
+                       min="1"
+                       max="50"
+                       placeholder="Enter number of travellers"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Message</label>
+
+                <textarea id="message"
+                          name="Message"
+                          placeholder="Tell us about your travel plans"></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Booking Enquiry
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Get in touch with our travel team.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-box">
+                <h3>📍 Address</h3>
+                <p>
+                    Ghaziabad,<br>
+                    Uttar Pradesh, India
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <h3>📧 Email</h3>
+                <p>
+                    info@wanderlust.com
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <h3>📞 Phone</h3>
+                <p>
+                    +91 98765 43210
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>✈ WANDERLUST</h2>
+
+        <p>Explore The World, Create Memories.</p>
+
+        <p>
+            © 2027 Wanderlust Travel & Tourism.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
